@@ -6,13 +6,9 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/app/_libs/supabase";
 import { useForm, Controller } from "react-hook-form";
 import { Savings, SavingsForm } from "@/app/_types/savings";
+import { useSavings } from "@/app/_hooks/useSavings";
 
 const Home = () => {
-  // DBから取得した貯金額
-  const [savings, setSavings] = useState<Savings[]>([]);
-  //　認証用のトークン
-  const [token, setToken] = useState<string | null>(null);
-
   const { handleSubmit, register, reset, control } = useForm<SavingsForm>({
     defaultValues: {
       type: "plus",
@@ -20,38 +16,8 @@ const Home = () => {
     },
   });
 
-  // ----- DBから貯金記録を取得 -----
-  useEffect(() => {
-    const fetchSavings = async () => {
-      //supabase.auth.getSession()で、現在ログイン中かどうかのチェック
-      const result = await supabase.auth.getSession();
-      const session = result.data.session;
-
-      if (!session) {
-        return;
-      }
-
-      setToken(session?.access_token || null);
-
-      // DBに貯金記録を取得
-      const res = await fetch("/api/savings", {
-        method: "GET",
-        headers: {
-          Authorization: session.access_token,
-        },
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        alert(data.message);
-        return;
-      }
-      setSavings(data.savings);
-    };
-
-    fetchSavings();
-  }, []);
+  // DBから貯金記録を取得する処理の共通化
+  const { savings, setSavings, token } = useSavings();
 
   // ----- 現在の貯金額を計算 -----
   const currentAmount = savings.reduce((total, saving) => {

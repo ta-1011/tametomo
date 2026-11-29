@@ -3,16 +3,12 @@
 import ExpenditureToggle from "@/app/_components/ui/ExpenditureToggle";
 import AmountInput from "@/app/_components/ui/AmountInput";
 import { useEffect, useState } from "react";
-import { Savings, SavingsForm } from "@/app/_types/savings";
+import { SavingsForm } from "@/app/_types/savings";
 import { useForm, Controller } from "react-hook-form";
-import { supabase } from "@/app/_libs/supabase";
+import { useSavings } from "@/app/_hooks/useSavings";
 
 const SavingsPage = () => {
-  // DBから取得した貯金額
-  const [savings, setSavings] = useState<Savings[]>([]);
-  //　認証用のトークン
-  const [token, setToken] = useState<string | null>(null);
-
+  // RHFを用いて定義
   const { handleSubmit, register, reset, control } = useForm<SavingsForm>({
     defaultValues: {
       type: "plus",
@@ -20,45 +16,19 @@ const SavingsPage = () => {
     },
   });
 
-  useEffect(() => {
-    const fetchSavings = async () => {
-      const result = await supabase.auth.getSession();
-      const session = await result.data.session;
+  // DBから貯金記録を取得する処理の共通化
+  const { savings, setSavings, token } = useSavings();
 
-      if (!session) {
-        return;
-      }
+  // 現在の貯金額を計算
+  const currentAmount = savings.reduce((total, saving) => {
+    if (saving.type === "plus") {
+      return total + saving.amount;
+    } else {
+      return total - saving.amount;
+    }
+  }, 0);
 
-      setToken(session?.access_token || null);
-
-      const res = await fetch("/api/savings", {
-        method: "GET",
-        headers: {
-          Authorization: session.access_token,
-        },
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        alert(data.message);
-        return;
-      }
-
-      setSavings(data.savings);
-    };
-
-    fetchSavings();
-  }, []);
-
-  // const currentAmount = savings.reduce((total, saving) => {
-  //   if (saving.type === "plus") {
-  //     return total + saving.amount;
-  //   } else {
-  //     return total - saving.amount;
-  //   }
-  // }, 0);
-
+  // フォーム送信時の処理
   const onSubmit = async (data: SavingsForm) => {
     const value = Number(data.amount);
 
@@ -130,6 +100,7 @@ const SavingsPage = () => {
         <span>2026-09</span>
         <button>{">"}</button>
       </div>
+      <div>{currentAmount.toLocaleString()}</div>
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 p-6">
         {/* ここに折れ線グラフを配置 */}
