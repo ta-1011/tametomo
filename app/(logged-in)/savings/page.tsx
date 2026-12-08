@@ -2,10 +2,10 @@
 
 import ExpenditureToggle from "@/app/_components/ui/ExpenditureToggle";
 import AmountInput from "@/app/_components/ui/AmountInput";
-import { useEffect, useState } from "react";
 import { SavingsForm } from "@/app/_types/savings";
 import { useForm, Controller } from "react-hook-form";
 import { useSavings } from "@/app/_hooks/useSavings";
+import { useSavingsEdit } from "@/app/_hooks/useSavingsEdit";
 
 const SavingsPage = () => {
   // RHFを用いて定義
@@ -19,7 +19,17 @@ const SavingsPage = () => {
   // DBから貯金記録を取得する処理の共通化
   const { savings, setSavings, token } = useSavings();
 
-  // 現在の貯金額を計算
+  // 編集に必要なstate
+  const {
+    editingId,
+    editControl,
+    handleEditSubmit,
+    handleEdit,
+    onUpdate,
+    closeEdit,
+  } = useSavingsEdit({ token, setSavings });
+
+  // ----- 現在の貯金額を計算 -----
   const currentAmount = savings.reduce((total, saving) => {
     if (saving.type === "plus") {
       return total + saving.amount;
@@ -28,7 +38,7 @@ const SavingsPage = () => {
     }
   }, 0);
 
-  // フォーム送信時の処理
+  // ----- フォーム送信時の処理 -----
   const onSubmit = async (data: SavingsForm) => {
     const value = Number(data.amount);
 
@@ -60,6 +70,7 @@ const SavingsPage = () => {
         <h1 className="ml-2 text-4xl font-bold">貯金をする</h1>
       </div>
 
+      {/* ----- 上部の貯金入力フォーム ----- */}
       <div className="mt-16">
         <div>
           <h2>貯金の記録</h2>
@@ -101,6 +112,53 @@ const SavingsPage = () => {
         <button>{">"}</button>
       </div>
       <div>{currentAmount.toLocaleString()}</div>
+
+      {/* ----- 編集用の記述 ----- */}
+      {savings.map((saving) => {
+        return (
+          <div key={saving.id} className="flex">
+            {editingId === saving.id ? (
+              <>
+                <Controller
+                  name="type"
+                  control={editControl}
+                  render={({ field }) => (
+                    <ExpenditureToggle
+                      type={field.value}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+                <Controller
+                  name="amount"
+                  control={editControl}
+                  render={({ field }) => <AmountInput {...field} />}
+                />
+                <button type="button" onClick={handleEditSubmit(onUpdate)}>
+                  保存
+                </button>
+
+                <button type="button" onClick={closeEdit}>
+                  閉じる
+                </button>
+              </>
+            ) : (
+              <div>
+                {saving.type === "plus" ? "+" : "-"}
+                {saving.amount.toLocaleString()}円
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleEdit(saving);
+                  }}
+                >
+                  編集
+                </button>
+              </div>
+            )}
+          </div>
+        );
+      })}
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 p-6">
         {/* ここに折れ線グラフを配置 */}
