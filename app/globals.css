@@ -25,3 +25,97 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ----- カレンダー用のcss ----- */
+.tametomo-calendar {
+  width: 100%;
+  border: none;
+  font-family: inherit;
+}
+
+/* 月・年のヘッダー */
+.tametomo-calendar .react-calendar__navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tametomo-calendar .react-calendar__navigation button {
+  min-width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #333333;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.tametomo-calendar .react-calendar__navigation button:enabled:hover {
+  background: #dbeafe;
+}
+
+.tametomo-calendar .react-calendar__navigation__label {
+  flex-grow: 1;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* 曜日 */
+.tametomo-calendar .react-calendar__month-view__weekdays {
+  margin-bottom: 8px;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.tametomo-calendar .react-calendar__month-view__weekdays__weekday {
+  padding: 10px 0;
+}
+
+.tametomo-calendar .react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+/* 日付 */
+.tametomo-calendar .react-calendar__tile {
+  min-height: 105px;
+  padding: 8px 4px;
+  border: 1px solid #f3f4f6;
+  background: white;
+  color: #333333;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tametomo-calendar .react-calendar__tile:enabled:hover {
+  background: #eff6ff;
+}
+
+/* 今日の日付 */
+.tametomo-calendar .react-calendar__tile--now {
+  background: #eff6ff;
+}
+
+/* 選択中の日付 */
+.tametomo-calendar .react-calendar__tile--active {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* 記録がある日付 */
+.tametomo-calendar .react-calendar__tile abbr {
+  font-weight: 600;
+}
+
+/* 土曜日 */
+.tametomo-calendar .react-calendar__month-view__days__day--weekend {
+  color: #3b82f6;
+}
+
+/* 前月・翌月の日付 */
+.tametomo-calendar .react-calendar__month-view__days__day--neighboringMonth {
+  color: #d1d5db;
+}
