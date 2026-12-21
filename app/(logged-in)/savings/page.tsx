@@ -62,10 +62,10 @@ const SavingsPage = () => {
 
       {/* ----- 上部の貯金入力フォーム ----- */}
       <div className="mt-16">
-        <div>
-          <h2>貯金の記録</h2>
-        </div>
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <h2 className="text-xl font-bold">貯金の記録</h2>
+      </div>
+      <div>
+        <form className="mt-5" onSubmit={handleSubmit(onSubmit)}>
           <Controller
             name="type"
             control={control}
@@ -102,8 +102,6 @@ const SavingsPage = () => {
         token={token}
         setSavings={setSavings}
       />
-
-      <div>{currentAmount.toLocaleString()}</div>
     </>
   );
 };

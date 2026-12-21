@@ -93,10 +93,10 @@ const Home = () => {
 
       {/* 入力操作 */}
       <div className="mt-8">
-        <div>
-          <h2>貯金の記録</h2>
+        <div className="mt-16">
+          <h2 className="text-xl font-bold">貯金の記録</h2>
         </div>
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form className="mt-5" onSubmit={handleSubmit(onSubmit)}>
           <Controller
             name="type"
             control={control}

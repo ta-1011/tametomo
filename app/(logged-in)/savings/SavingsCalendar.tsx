@@ -109,7 +109,7 @@ const SavingsCalendar = ({ savings, token, setSavings }: Props) => {
   return (
     <>
       <div className="mt-16">
-        <h2 className="text-xl font-bold">貯金の記録</h2>
+        <h2 className="text-xl font-bold">日付別推移</h2>
       </div>
 
       <div className="mt-5 rounded-xl bg-blue-50 p-4 mb-3">
