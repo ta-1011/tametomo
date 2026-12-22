@@ -19,15 +19,6 @@ const SavingsPage = () => {
   // DBから貯金記録を取得する処理の共通化
   const { savings, setSavings, token } = useSavings();
 
-  // ----- 現在の貯金額を計算 -----
-  const currentAmount = savings.reduce((total, saving) => {
-    if (saving.type === "plus") {
-      return total + saving.amount;
-    } else {
-      return total - saving.amount;
-    }
-  }, 0);
-
   // ----- フォーム送信時の処理 -----
   const onSubmit = async (data: SavingsForm) => {
     const value = Number(data.amount);
