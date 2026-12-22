@@ -2,7 +2,7 @@
 
 import ExpenditureToggle from "@/app/_components/ui/ExpenditureToggle";
 import AmountInput from "@/app/_components/ui/AmountInput";
-import { SavingsForm } from "@/app/_types/savings";
+import { SavingsForm, SavingsRequest } from "@/app/_types/savings";
 import { useForm, Controller } from "react-hook-form";
 import { useSavings } from "@/app/_hooks/useSavings";
 import SavingsCalender from "./SavingsCalendar";
@@ -28,13 +28,18 @@ const SavingsPage = () => {
       return;
     }
 
+    const requestBody: SavingsRequest = {
+      type: data.type,
+      amount: value,
+    };
+
     const res = await fetch("/api/savings", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: token,
       },
-      body: JSON.stringify({ type: data.type, amount: value }),
+      body: JSON.stringify(requestBody),
     });
 
     const result = await res.json();
